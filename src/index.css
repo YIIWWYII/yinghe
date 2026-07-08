@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Manrope", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0A0A0B;
+  color: #F7F7F8;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===== 深色主题（默认） ===== */
+body {
+  background-color: #0A0A0B;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(132, 204, 22, 0.05) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* ===== 浅色主题 ===== */
+body.light {
+  background-color: #F6F7F9;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(132, 204, 22, 0.06) 0%, transparent 45%);
+  color: #1A1B1E;
+  color-scheme: light;
+}
+
+/* ---- 浅色模式：覆盖硬编码深色类 ---- */
+/* 背景：carbon-950 主背景 → 浅灰白 */
+body.light .bg-carbon-950 { background-color: #F6F7F9 !important; }
+/* carbon-900 卡片/表面 → 白 */
+body.light .bg-carbon-900 { background-color: #FFFFFF !important; }
+/* carbon-800 次级表面 → 浅灰 */
+body.light .bg-carbon-800 { background-color: #EDEEF1 !important; }
+body.light .bg-carbon-700 { background-color: #D5D8DF !important; }
+
+/* 文字：ash-100 主文字 → 深炭灰 */
+body.light .text-ash-100 { color: #1A1B1E !important; }
+/* ash-200/300 次文字 → 中深灰 */
+body.light .text-ash-200 { color: #2C2E33 !important; }
+body.light .text-ash-300 { color: #3A3F4A !important; }
+/* ash-400 辅助文字 → 中灰 */
+body.light .text-ash-400 { color: #525A6B !important; }
+/* ash-500/600 弱文字 → 浅灰 */
+body.light .text-ash-500 { color: #677082 !important; }
+body.light .text-ash-600 { color: #858C9C !important; }
+body.light .text-ash-700 { color: #B1B6C2 !important; }
+
+/* 边框：ash-800/700 → 浅灰边框 */
+body.light .border-ash-800 { border-color: #E5E7EB !important; }
+body.light .border-ash-700 { border-color: #D5D8DF !important; }
+body.light .border-ash-900 { border-color: #B1B6C2 !important; }
+body.light .divide-ash-800 > * + * { border-color: #E5E7EB !important; }
+body.light .divide-ash-800\/60 > * + * { border-color: rgba(229, 231, 235, 0.6) !important; }
+
+/* 半透明深色背景（如 carbon-950/95 卡片）→ 浅色 */
+body.light .bg-carbon-950\/95 { background-color: rgba(246, 247, 249, 0.95) !important; }
+body.light .bg-carbon-900\/60 { background-color: rgba(255, 255, 255, 0.6) !important; }
+body.light .bg-carbon-950\/90 { background-color: rgba(246, 247, 249, 0.9) !important; }
+
+/* 渐变遮罩（首页/详情页遮罩用 from-carbon-950）→ 浅色 */
+body.light .from-carbon-950 { --tw-gradient-from: #F6F7F9 var(--tw-gradient-from-position) !important; --tw-gradient-to: transparent var(--tw-gradient-to-position) !important; }
+body.light .to-carbon-950 { --tw-gradient-to: #F6F7F9 var(--tw-gradient-to-position) !important; }
+
+/* surface 组件类 → 白底浅边框 */
+body.light .surface { background-color: #FFFFFF !important; border-color: #E5E7EB !important; }
+
+/* 选中态文字（如 tab 高亮）保持 ember */
+body.light .text-ember-400 { color: #EA580C !important; }
+body.light .text-ember-300 { color: #C2410C !important; }
+
+/* 输入框/按钮 hover 态在浅色下保持可读 */
+body.light .hover\:bg-carbon-800\/60:hover { background-color: rgba(237, 238, 241, 0.8) !important; }
+body.light .hover\:bg-carbon-900\/60:hover { background-color: rgba(246, 247, 249, 0.8) !important; }
+
+
+/* 滚动条隐藏 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 细滚动条 */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #434957;
+  border: none;
+  border-radius: 3px;
+}
+body.light .thin-scrollbar::-webkit-scrollbar-thumb {
+  background: #B1B6C2;
+}
+
+@layer components {
+  /* 主按钮：ember 橙 */
+  .btn-ember {
+    @apply inline-flex items-center justify-center gap-2 bg-ember-500 text-white font-bold uppercase tracking-wider transition-all duration-150 hover:bg-ember-600 active:scale-95 shadow-glow;
+  }
+  /* 描边按钮 */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ash-700 bg-carbon-900 text-ash-100 font-bold tracking-wide transition-all duration-150 hover:border-ember-500 hover:text-ember-400 active:scale-95;
+  }
+  /* 通用卡片 */
+  .surface {
+    @apply bg-carbon-900 border border-ash-800;
+  }
+  /* 分类色条 */
+  .cat-bar {
+    @apply h-1 w-full bg-gradient-to-r from-ember-500 to-volt-400;
+  }
+  /* 标签 chip */
+  .chip {
+    @apply inline-flex items-center px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider border border-ash-700 bg-carbon-800 text-ash-300;
+  }
+  .chip-ember {
+    @apply chip border-ember-700 bg-ember-950/50 text-ember-300;
+  }
+}
+
+@layer utilities {
+  .clip-tag {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  /* 点赞动画 */
+  .animate-pop {
+    animation: pop 0.3s ease-out;
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+}
